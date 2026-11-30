@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK Machinery Store</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
+header{background:#171717;color:white;padding:18px 6%;
+display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#ffca05}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{background:#ffca05;padding:65px 7%;text-align:center}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero p{font-size:17px;margin-bottom:22px}
+.btn{display:inline-block;background:#171717;color:white;padding:13px 22px;
+border-radius:6px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.container{padding:35px 6%}
+h2{text-align:center;margin-bottom:25px}
+.search{display:block;width:100%;max-width:550px;margin:0 auto 25px;
+padding:14px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.categories button{padding:10px 15px;border:0;border-radius:20px;
+background:#222;color:white;cursor:pointer}
+.categories button.active{background:#ffca05;color:#111}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:white;padding:18px;border-radius:10px;
+box-shadow:0 2px 9px #00000012;text-align:center}
+.product-icon{height:110px;background:#fff3c0;border-radius:8px;
+display:grid;place-items:center;font-size:48px;margin-bottom:15px}
+.card h3{margin-bottom:9px}
+.card p{color:#666;font-size:14px;line-height:1.5;margin-bottom:13px}
+.card .btn{font-size:13px;padding:11px}
+.contact{background:#222;color:white;text-align:center;padding:40px 15px}
+.contact p{margin:12px 0}
+footer{background:#111;color:white;text-align:center;padding:17px;font-size:13px}
+@media(max-width:600px){
+ .hero h1{font-size:28px}
+ header{justify-content:center;text-align:center}
+ nav{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">AK <span>MACHINERY STORE</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#products">Products</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>AK MACHINERY STORE</h1>
+ <p>All Types of Machinery Parts & Accessories</p>
+ <a class="btn" href="#products">Explore Products</a>
+</section>
+
+<section class="container" id="products">
+ <h2>Our Products</h2>
+ <input class="search" id="search"
+ placeholder="Search machinery parts..." oninput="filterProducts()">
+
+ <div class="categories">
+  <button class="active" onclick="filterCategory('All',this)">All</button>
+  <button onclick="filterCategory('Tractor Parts',this)">Tractor Parts</button>
+  <button onclick="filterCategory('Bearings',this)">Bearings</button>
+  <button onclick="filterCategory('Belts',this)">Belts</button>
+  <button onclick="filterCategory('Other Parts',this)">Other Parts</button>
+ </div>
+
+ <div class="products" id="productList"></div>
+</section>
+
+<section class="contact" id="contact">
+ <h2>Contact AK Machinery Store</h2>
+ <p>For product details and orders, contact us on WhatsApp.</p>
+ <a class="btn" id="whatsapp" target="_blank" rel="noopener">
+  WhatsApp Us
+ </a>
+ <p>Address: Add your shop address here</p>
+</section>
+
+<footer>
+ © 2026 AK Machinery Store. All Rights Reserved.
+</footer>
+
+<script>
+// Apna WhatsApp number yahan dalein.
+// Country code 91 ke saath, bina + ya spaces ke.
+const SHOP_NUMBER = "91XXXXXXXXXX";
+
+const products = [
+ {name:"Tractor Spare Parts",category:"Tractor Parts",icon:"🚜",desc:"Machinery spare parts and accessories"},
+ {name:"Machine Bearings",category:"Bearings",icon:"⚙️",desc:"Different types of machine bearings"},
+ {name:"Machine Belts",category:"Belts",icon:"🔧",desc:"Belts for machinery and equipment"},
+ {name:"Machine Gears",category:"Other Parts",icon:"🛠️",desc:"Machinery gears and components"},
+ {name:"Machine Tools",category:"Other Parts",icon:"🔩",desc:"Useful machinery tools and parts"},
+ {name:"Other Spare Parts",category:"Other Parts",icon:"⚙️",desc:"Contact us for more products"}
+];
+
+let selectedCategory = "All";
+
+function showProducts(list){
+ const area=document.getElementById("productList");
+ area.innerHTML="";
+ if(list.length===0){
+  area.innerHTML="<p>No products found.</p>";
+  return;
+ }
+ list.forEach(p=>{
+  const message=encodeURIComponent(
+   "Hello AK Machinery Store, I want to enquire about "+p.name
+  );
+  area.innerHTML+=`
+   <div class="card">
+    <div class="product-icon">${p.icon}</div>
+    <h3>${p.name}</h3>
+    <p>${p.desc}</p>
+    <a class="btn" target="_blank" rel="noopener"
+    href="https://wa.me/${SHOP_NUMBER}?text=${message}">
+    Enquire on WhatsApp</a>
+   </div>`;
+ });
+}
+
+function filterProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+  (selectedCategory==="All"||p.category===selectedCategory)&&
+  (p.name.toLowerCase().includes(query)||
+   p.desc.toLowerCase().includes(query))
+ );
+ showProducts(filtered);
+}
+
+function filterCategory(category,button){
+ selectedCategory=category;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ filterProducts();
+}
+
+document.getElementById("whatsapp").href=
+ "https://wa.me/"+SHOP_NUMBER+"?text="+
+ encodeURIComponent("Hello, I want to enquire about machinery parts.");
+
+showProducts(products);
+</script>
+</body>
+</html>
